@@ -50,7 +50,7 @@ export function generate({values,rules,seed,budget}){
 export function observations(f,rows){
  if(!Array.isArray(rows))invalid('Evidence array required');
  const index=new Map(f.domain.map((n,i)=>[n,i])),seen=new Set();
- const records=rows.map(row=>{
+ const records=Array.from(rows,row=>{
   if(!row||!index.has(row.input)||typeof row.response!=='boolean'||seen.has(row.input))invalid('Invalid or repeated evidence');
   seen.add(row.input);return {index:index.get(row.input),bit:row.response?'1':'0'};
  });

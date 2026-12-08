@@ -74,6 +74,6 @@ export function verify(actual,proposed,values){
 }
 export function compileChannels(rules,values){
  if(!Array.isArray(rules)||rules.length<1||rules.length>3)fail('One to three ordered response channels required');
- const d=domain(values),channels=Object.freeze(rules.map(r=>compile(r,d)));
+ const d=domain(values),channels=Object.freeze(Array.from(rules,r=>compile(r,d)));
  return Object.freeze({domain:d,channels,response:n=>Object.freeze(channels.map(c=>c.response(n)))});
 }

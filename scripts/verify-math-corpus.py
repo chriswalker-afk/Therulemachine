@@ -10,6 +10,9 @@ def digest(path):
     return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
 def key(rule):
     return json.dumps(rule, separators=(',', ':'), ensure_ascii=False)
+def same(a,b):
+    # JSON type-sensitive comparison: bool is not an integer response.
+    return json.dumps(a,sort_keys=True,separators=(',',':'))==json.dumps(b,sort_keys=True,separators=(',',':'))
 def evaluate(rule, n):
     op=rule['op']
     if op=='even': return n%2==0
@@ -45,7 +48,7 @@ def audit_tree(node,classes,domain,used=frozenset()):
         return 0,1
     require(set(node)=={'input','off','on'},'Invalid witness node')
     n=node['input']
-    require(n in domain and n not in used,'Repeated or out-of-domain probe')
+    require(type(n) is int and n in domain and n not in used,'Repeated or out-of-domain probe')
     i=domain.index(n)
     off=[c for c in classes if c['signature'][i]=='0']
     on=[c for c in classes if c['signature'][i]=='1']
@@ -79,28 +82,28 @@ def verify_group(g,domain,rules):
     require(len(classes)>=2,'Trivial family')
     depth,leaves=audit_tree(g['tree'],classes,domain)
     require(depth==g['worstDepth'] and leaves==len(classes),'Witness depth or coverage mismatch')
-    require([c['seed'] for c in g['cases']]==list(range(128)),'Seed coverage mismatch')
+    require(same([c['seed'] for c in g['cases']],list(range(128))),'Seed coverage mismatch')
     selected=set()
     for c in g['cases']:
         i=seed_index(c['seed'],len(classes))
         target=classes[i]
         selected.add(target['id'])
-        require(c['targetId']==target['id'] and c['rule']==target['rules'][0] and c['budget']==depth,'Seed/target/budget mismatch')
+        require(c['targetId']==target['id'] and c['rule']==target['rules'][0] and type(c['budget']) is int and c['budget']==depth,'Seed/target/budget mismatch')
         rows=[];node=g['tree']
         while 'classId' not in node:
             n=node['input'];out=evaluate(c['rule'],n)
             rows.append({'input':n,'response':out})
             node=node['on'] if out else node['off']
         require(node['classId']==c['targetId'] and len(rows)<=c['budget'],'Wrong witness traversal')
-        require(c['path']=={'rows':rows,'classId':target['id']},'Transcript mismatch')
+        require(same(c['path'],{'rows':rows,'classId':target['id']}),'Transcript mismatch')
         require(c['empty']==expected_observations(classes,domain,[]),'Initial candidates mismatch')
         require(c['prefix']==expected_observations(classes,domain,rows[:-1]),'Prefix candidates mismatch')
         require(c['final']==expected_observations(classes,domain,rows) and c['final']['status']=='identified','Identification mismatch')
         equiv={'op':'not','arg':{'op':'not','arg':c['rule']}}
-        require(c['equivalent']==compare(c['rule'],equiv,domain),'Equivalent expression rejected')
+        require(same(c['equivalent'],compare(c['rule'],equiv,domain)),'Equivalent expression rejected')
         other=classes[(i+1)%len(classes)]['rules'][0]
-        require(c['other']==other and c['different']==compare(c['rule'],other,domain),'Counterexample mismatch')
-        require(c['otherConsistency']==compare(c['rule'],other,[r['input'] for r in rows[:-1]],'contradicted'),'Observed consistency mismatch')
+        require(c['other']==other and same(c['different'],compare(c['rule'],other,domain)),'Counterexample mismatch')
+        require(same(c['otherConsistency'],compare(c['rule'],other,[r['input'] for r in rows[:-1]],'contradicted')),'Observed consistency mismatch')
         require(c['unsupported']=={'status':'unsupported'},'Unsupported expression classified incorrectly')
     return depth,leaves,len(selected)
 def main():
@@ -121,7 +124,7 @@ def main():
     # Negative controls: the independent verifier must actually reject corrupted evidence.
     import copy
     original=data['groups'][0]
-    for mode in ('leaf','seed','signature','counterexample','budget'):
+    for mode in ('leaf','seed','signature','counterexample','budget','response-type'):
         bad=copy.deepcopy(original)
         if mode=='leaf':
             node=bad['tree']
@@ -130,11 +133,12 @@ def main():
         elif mode=='seed': bad['cases'][0]['seed']=999
         elif mode=='signature': bad['classes'][0]['signature']='x'
         elif mode=='counterexample': bad['cases'][0]['different']['counterexample']['input']=0
-        else: bad['cases'][0]['budget']=0
+        elif mode=='budget': bad['cases'][0]['budget']=0
+        else: bad['cases'][0]['path']['rows'][0]['response']=int(bad['cases'][0]['path']['rows'][0]['response'])
         try: verify_group(bad,spec['domains'][bad['domainId']],spec['profiles'][bad['profileId']])
         except AssertionError: pass
         else: raise AssertionError('Verifier accepted tampered '+mode)
-    summary={'verified':True,'groups':len(results),'cases':sum(len(g['cases']) for g in data['groups']),'predicateEvaluations':len(data['primitive'])*999,'semanticClasses':sum(r[1] for r in results),'maxWitnessDepth':max(r[0] for r in results),'distinctSeedTargets':sum(r[2] for r in results),'negativeControls':5,'corpusSha256':digest(corpus)}
+    summary={'verified':True,'groups':len(results),'cases':sum(len(g['cases']) for g in data['groups']),'predicateEvaluations':len(data['primitive'])*999,'semanticClasses':sum(r[1] for r in results),'maxWitnessDepth':max(r[0] for r in results),'distinctSeedTargets':sum(r[2] for r in results),'negativeControls':6,'corpusSha256':digest(corpus)}
     generator=read(root/'generator-summary.json')
     for k in ('groups','cases','predicateEvaluations','semanticClasses','maxWitnessDepth'):
         require(generator[k]==summary[k],'Generator summary mismatch: '+k)
