@@ -43,7 +43,7 @@ export function mountNotebook(root){
   $('folio-filter-count').textContent=rows.length+' of '+file.records.length+' tapes shown · original sequence numbers retained';
   renderComparison(file);
   const history=$('folio-history');history.replaceChildren();
-  if(!file.attempts.length)history.append(element('p','No submitted hypotheses on file.','folio-empty'));
+  if(!file.attempts.length){const empty=element('li','No submitted hypotheses on file.','folio-empty');empty.dataset.empty='true';history.append(empty)}
   for(const h of file.attempts){
    const li=element('li');li.dataset.outcome=h.outcome;
    li.append(element('strong',num(h.sequence)+' / '+title(h.hypothesisId)),element('span',descriptions[h.outcome]+' · '+h.evidenceCount+' tape'+(h.evidenceCount===1?'':'s')));
