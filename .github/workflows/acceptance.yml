@@ -37,3 +37,12 @@ jobs:
             art/
             docs/PR01-IMPLEMENTATION.md
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PR02-workbench-source
+          path: |
+            workbench/
+            review/
+            art/
+            docs/PR02.md
+          if-no-files-found: error
