@@ -30,3 +30,17 @@
 @media(max-height:480px) and (min-width:741px){.allowance{padding:4px 3px 1px;margin-top:3px;font-size:9px}.allowance strong{font-size:10px}.budget-cell{width:16px;height:11px}.family-sheet{padding:3px 6px}.certification-card{padding:6px}.family-sheet p,#evidence-note{font-size:11px}}
 
 .stamp{min-width:76px;overflow-wrap:anywhere}.stamp[data-stranded=true]{font-size:9px;letter-spacing:-.2px}
+
+/* Keep essential domain, budget and diagnostics close to the active controls. */
+.domain-plate{color:#e8d8a9!important}
+.service-line{display:flex;gap:8px;align-items:baseline;padding:5px 8px 0;margin-top:4px;border-top:1px solid #52685d;font:10px/1.3 var(--mono);color:#c4c4a8;min-width:0}
+.service-line strong{color:#f1d6a4;font-weight:700;min-width:0;overflow-wrap:anywhere}
+#power-label{font-size:11px}
+#evidence-note[data-feedback=true]{border-left:3px solid #627f61;background:#d2c9a34a;padding:5px 7px;color:#243c2c}
+@media(max-width:740px){.service-line{font-size:9px;padding:4px 3px 0;gap:5px}.bench-settings{gap:3px 5px}.text-switch{padding:0 3px}#power-label{font-size:10px}.domain-plate{font-size:9px}}
+@media(max-height:480px) and (min-width:741px){
+ .machine-art{width:min(100%,285px)}
+ .register{font-size:23px}
+ .service-line{font-size:9px;line-height:1.15;padding:3px 3px 0;margin-top:3px}
+ .allowance{padding-top:3px}
+}

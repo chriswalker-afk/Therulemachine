@@ -50,7 +50,14 @@ function render(s,action){
  for(let i=0;i<s.budget;i++){const c=document.createElement('span');c.className='budget-cell';c.dataset.state=i<s.used?'used':i<s.used+s.reserved?'reserved':'free';cells.append(c)}
  $('evidence-note').textContent=s.certified?'Research order certified. Request a new assignment to continue.':s.stranded?'The allowance is used and the evidence is inconclusive. Request a new assignment.':s.evidenceStatus==='identified'?'One semantic rule remains. Submit an equivalent operating principle.':'Certification requires a unique operating principle, not just a rule that fits a few examples.';
  const [heading,detail,note]=messages[s.notice]??messages.fault;
- $('diagnostic').textContent=heading;$('diagnostic-detail').textContent=s.contradiction?'Tape '+num(s.contradiction.input)+' records A '+bit(s.contradiction.actual)+'; the proposed rule predicts '+bit(s.contradiction.proposed)+'.':detail;
+ $('principle-status').textContent=s.certified?'Operating principle certified':s.stranded?'Research file inconclusive':'Operating principle unknown';
+ const brief={ready:'Choose a test · 1–30',boot:'Self-check in progress',off:'Power disconnected',input:'Register loaded · ready to test',processing:'Sampling · no result yet',record:'Tape filed · A '+(s.response===null?'—':bit(s.response)),repeat:'Existing tape · no credit spent',syntax:'Invalid entry · use digits 1–30',range:'Outside domain · use 1–30',fault:'Instrument service required',hypothesis:'Hypothesis filed',form:'Select a proposed rule',unsupported:'Unsupported form',contradicted:'Recorded counterexample',inconclusive:'Consistent · more evidence needed',exhausted:'No new tests available',certified:'Certified · new assignment available'};
+ $('service-status').textContent=brief[s.notice]??heading;
+ const diagnosticDetail=s.contradiction?'Tape '+num(s.contradiction.input)+' records A '+bit(s.contradiction.actual)+'; the proposed rule predicts '+bit(s.contradiction.proposed)+'.':detail;
+ $('diagnostic').textContent=heading;$('diagnostic-detail').textContent=diagnosticDetail;
+ const certFeedback=['form','unsupported','contradicted','inconclusive','certified','exhausted'].includes(s.notice);
+ $('evidence-note').dataset.feedback=String(certFeedback);
+ if(certFeedback)$('evidence-note').textContent=heading+' — '+diagnosticDetail+(s.certified?' Request a new assignment to continue.':'');
  $('engineer-note').textContent=note;
  $('slip').classList.remove('printing');if((s.notice==='record'&&action==='complete')||s.notice==='certified'&&action==='certify'){if(!reduced()){void $('slip').offsetWidth;$('slip').classList.add('printing')}}
  if(action==='power'||action==='new'){audio.stop();audio.play(s.phase==='boot'?'boot':'switch')}
