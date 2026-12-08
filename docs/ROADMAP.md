@@ -1,0 +1,2 @@
+# Roadmap
+See DESIGN.md section 21 for PR00–PR15+ sequence. PR00 foundation only. PR01 is plan-only in this change: see PR01.md. PR02 controls/animation/sound; PR03 exact engine; PR04 vertical gameplay; PR05 notebook; PR06 hypotheses; PR07 help; PR08 campaign; PR09 generator; PR10 multi-lamp; PR11 reports; PR12 open/demo; PR13 saves; PR14 release acceptance; PR15+ expansion. Each stage draft branch, exact-head CI, screenshot evidence and checkpoint; art changes require explicit approval. Do not implement a later stage opportunistically.
