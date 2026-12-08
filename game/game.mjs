@@ -1,5 +1,6 @@
 import {createInvestigation} from './session.mjs';
 import {OPTIONS,PUBLIC_FAMILY} from './assignment.mjs';
+import {mountNotebook} from './notebook-view.mjs';
 const $=id=>document.getElementById(id);
 const sample=$('sample'),machine=$('machine'),run=$('run'),fresh=$('reset'),motion=$('motion'),sound=$('sound'),power=$('power'),hypothesis=$('hypothesis'),certify=$('certify');
 const media=matchMedia('(prefers-reduced-motion: reduce)'),reduced=()=>motion.checked||media.matches;
@@ -26,7 +27,10 @@ const messages={
  exhausted:['EXPERIMENT ALLOWANCE EXHAUSTED','No new test can be run. If still inconclusive, request a new assignment.','“Choose more discriminating tests in the next investigation.”'],
  certified:['OPERATING PRINCIPLE CERTIFIED','Your hypothesis is equivalent on every integer from 1 to 30.','“The evidence identifies a unique operating principle. Research order certified.”']
 };
+const folio=document.getElementById('research-folio');
+const updateNotebook=folio?mountNotebook(folio):null;
 function render(s,action){
+ updateNotebook?.(s,action);
  machine.dataset.state=s.phase;machine.dataset.certified=String(s.certified);document.documentElement.dataset.reduce=String(reduced());
  if(sample.value!==s.draft)sample.value=s.draft;
  const busy=s.phase==='processing'||s.phase==='boot',off=s.phase==='off',locked=busy||off||s.certified;

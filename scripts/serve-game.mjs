@@ -21,5 +21,5 @@ export async function startServer(port=0){
  return {url:'http://127.0.0.1:'+server.address().port+'/',close:()=>new Promise((ok,fail)=>server.close(e=>e?fail(e):ok()))};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
- const s=await startServer(4173);console.log('Open '+s.url+' in your browser. Press Ctrl+C to stop.');
+ const s=await startServer(4173);console.log('Open '+s.url+(process.argv.includes('--notebook')?'game/notebook.html':'')+' in your browser. Press Ctrl+C to stop.');
 }
