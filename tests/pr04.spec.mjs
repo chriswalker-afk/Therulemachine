@@ -12,7 +12,8 @@ test.afterAll(async()=>{await server?.close()});
 async function prepare(page,seed=even){
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(seed=>{Object.defineProperty(crypto,'getRandomValues',{value:a=>{a[0]=seed;return a}})},seed);
- await page.goto(server.url);await expect(page.locator('#allowance')).toContainText('available');
+ const failures=[];page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))failures.push(r.status()+' '+r.url())});
+ await page.goto(server.url);await expect(page).toHaveURL(/\/game\/index\.html$/);expect(failures).toEqual([]);expect(errors).toEqual([]);await expect(page.locator('#allowance')).toContainText('available');
  await page.locator('.machine-art img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
  return errors;
 }

@@ -9,7 +9,8 @@ export async function startServer(port=0){
   try{
    if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);res.end();return}
    const p=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
-   const path=p==='/'?'/game/index.html':p;
+   if(p==='/'){res.writeHead(302,{Location:'/game/index.html','Cache-Control':'no-store'});res.end();return}
+   const path=p;
    const file=resolve(root,'.'+path),rel=relative(root,file),ext=extname(file);
    if(!['game','review','workbench','math'].includes(rel.split(sep)[0])||!types[ext]){res.writeHead(404);res.end();return}
    const bytes=await readFile(file);

@@ -112,3 +112,6 @@ test('certified state locks mutations; fresh assignment clears evidence and sele
 test('public snapshots and evidence cannot mutate the session',()=>{
  const r=rig();r.probe(4);const s=r.snap();assert.ok(Object.isFrozen(s));assert.ok(Object.isFrozen(s.records));assert.ok(Object.isFrozen(s.records[0]));assert.throws(()=>{s.records[0].response=!s.records[0].response});assert.deepEqual(s,r.snap());
 });
+
+import {startServer} from '../scripts/serve-game.mjs';
+test('local server redirects to the canonical game entry and serves browser modules',async()=>{const server=await startServer();try{const r=await fetch(server.url,{redirect:'manual'});assert.equal(r.status,302);assert.equal(r.headers.get('location'),'/game/index.html');const page=await fetch(server.url);assert.equal(page.status,200);assert.ok(page.url.endsWith('/game/index.html'));for(const path of ['game/game.mjs','game/session.mjs','math/classification.mjs','workbench/sound.js','review/assets/chassis.svg'])assert.equal((await fetch(server.url+path)).status,200);assert.equal((await fetch(server.url+'package.json')).status,404)}finally{await server.close()}});
