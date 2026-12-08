@@ -1,0 +1,2 @@
+# PR05 checkpoint
+Start from merged PR04 a758700b4c6aab1c173318b78eead6dbc5a5974b; checkpoint 7508532234. PR05 notebook projection and folio entry use only public evidence, no hidden engine. See PR05.md. Original game entry and all prior acceptance gates retained. Final exact-head CI and original screenshot inspection required; authoritative handover in draft PR thread. No PR06/deployment.

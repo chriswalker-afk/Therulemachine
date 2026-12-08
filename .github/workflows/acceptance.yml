@@ -59,3 +59,16 @@ jobs:
             package.json
             docs/PR04.md
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PR05-notebook-source
+          path: |
+            game/
+            math/
+            review/
+            workbench/
+            art/
+            scripts/serve-game.mjs
+            package.json
+            docs/PR05.md
+          if-no-files-found: error
