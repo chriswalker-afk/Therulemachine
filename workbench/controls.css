@@ -1,0 +1,14 @@
+/* PR02: approved PR01 art and style inherited without modification. */
+.sample-control input{min-height:49px;width:100%;min-width:0;font:700 22px var(--mono);text-align:center;color:#c0f3ba;border:1px solid #8f9e88;border-radius:7px;background:#172a29;box-shadow:inset 0 0 0 3px #3d5147;padding:3px 8px}
+.sample-control input:focus-visible{outline:3px solid #fff3a9;outline-offset:4px}
+.sample-control input[aria-invalid="true"]{border:2px solid #edb46f}
+.sample-control input:disabled{opacity:.75}
+.range-note{display:block;font-size:12px;font-family:var(--sans);letter-spacing:0;margin-bottom:3px}
+.machine[data-state="off"] .register{color:#455a4b;text-shadow:none}
+.machine[data-state="off"] .layer-trace{opacity:.05}
+.machine[data-state="off"] .button-dot{background:#594536;box-shadow:none}
+.machine[data-state="invalid"] .button-dot{background:#e19a53;box-shadow:0 0 5px #d8a34d}
+.run-button[aria-disabled="true"]{cursor:default}
+.machine[data-state="off"] .phase{color:#c4c4ad}
+@media(max-width:740px){.sample-control input{min-height:46px;font-size:19px;padding:2px 4px}}
+@media(max-height:480px) and (min-width:741px){.sample-control input{min-height:44px}.range-note{font-size:11px}}

@@ -1,0 +1,2 @@
+# PR02 checkpoint
+Started from approved merged PR01 e3f76dc35e328ccfc73fd467ade9557a8bf7b1f1; PR01 approval and merge checkpoint 7507404160. PR02 is a separate draft workbench with reusable control state machine, injected calibration adapter, lifecycle and optional synthesized sound. PR01 baseline remains unchanged. Exact-head acceptance and visual inspection must be recorded in PR conversation before merge. No deployment or PR03. Open workbench/index.html from extracted PR02 source archive; review/index.html is frozen PR01 comparison.
