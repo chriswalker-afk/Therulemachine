@@ -15,7 +15,7 @@ export function mountNotebook(root){
  const fileSelect=$('folio-file'),sort=$('folio-sort'),filter=$('folio-filter'),left=$('compare-left'),right=$('compare-right'),notes=$('folio-notes');
  let selected=null,autoFollow=true;
  function renderComparison(file){
-  const choices=[['','Select a tape'],...file.records.map(r=>[r.input,'Tape '+num(r.sequence)+' · '+num(r.input)+' / '+bit(r.response)])];
+  const choices=[['','Select a tape'],...file.records.map(r=>[r.input,num(r.sequence)+' · '+num(r.input)+' / '+bit(r.response)])];
   const oldLeft=left.value,oldRight=right.value;
   const a=oldLeft&&choices.some(([id])=>String(id)===oldLeft)?oldLeft:file.records[0]?.input??'';
   const b=oldRight&&choices.some(([id])=>String(id)===oldRight)?oldRight:file.records.find(r=>r.input!==Number(a))?.input??'';

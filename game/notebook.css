@@ -49,3 +49,18 @@
 .note-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:11px/1.4 var(--mono);color:#4d6052;margin-top:5px}
 @media(max-width:800px){.folio-columns{grid-template-columns:1fr;gap:12px}.research-folio{padding:10px}.folio-paper{padding:15px 13px 15px 24px}.folio-page{padding:12px}.folio-cover{padding:7px 5px 13px}}
 @media(max-width:440px){.folio-index{padding:0 3px 10px;gap:6px}.folio-index .file-select{flex-basis:100%}.folio-index button,.folio-return{flex:1;justify-content:center}.folio-paper{padding:12px 8px 12px 17px}.folio-tabs{gap:3px}.folio-tabs a{font-size:10px;min-width:76px}.folio-page{padding:9px}.folio-file-head h3{font-size:20px}#folio-status{font-size:9px;padding:5px;max-width:95px}.folio-cover h2{font-size:30px}.folio-cover p:last-child{font-size:12px}.folio-serial{font-size:9px;padding:6px}.folio-table{font-size:12px}.folio-tools select{font-size:12px}.folio-page h4{font-size:24px}.folio-link{font-size:10px}}
+
+/* Fixed physical binding: do not stretch the narrow approved notebook texture over a broad folio. */
+.folio-paper{background:
+ linear-gradient(90deg,#b39d76 0 8px,#827152 8px 12px,#f6ebcd 12px 15px,transparent 15px),
+ repeating-linear-gradient(0deg,transparent 0 27px,#8a9d861e 27px 28px),
+ #f6ebcf;
+ box-shadow:inset 0 0 0 1px #bcad86,2px 5px 0 #9e8a63}
+.folio-page{background:#fff6df88}
+.folio-page .folio-guide{font-size:12px;color:#465b4d;margin:4px 0 8px}
+.folio-bottom-nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #a0ab90;margin-top:14px;padding-top:8px}
+.folio-bottom-nav a{display:inline-flex;align-items:center;min-height:44px;color:#294e3a;font:700 12px var(--mono);padding:0 5px}
+@media(max-width:440px){.folio-paper{background:
+ linear-gradient(90deg,#b39d76 0 4px,#827152 4px 7px,#f6ebcd 7px 9px,transparent 9px),
+ repeating-linear-gradient(0deg,transparent 0 27px,#8a9d861e 27px 28px),#f6ebcf}
+ .folio-bottom-nav a{font-size:11px}}
