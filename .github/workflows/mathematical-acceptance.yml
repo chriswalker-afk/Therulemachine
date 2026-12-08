@@ -1,0 +1,47 @@
+name: PR03 mathematical acceptance
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/generate-math-corpus.mjs
+      - name: Verify deterministic regeneration
+        run: |
+          sha256sum math-evidence/corpus-v1.json > /tmp/corpus.sha256
+          node scripts/generate-math-corpus.mjs
+          sha256sum -c /tmp/corpus.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PR03-math-corpus
+          path: math-evidence/
+          if-no-files-found: error
+  independent-oracle:
+    needs: generate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: PR03-math-corpus
+          path: math-evidence/
+      - run: python3 scripts/verify-math-corpus.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PR03-independent-verification
+          path: math-evidence/independent-summary.json
+          if-no-files-found: error
