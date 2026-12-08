@@ -1,0 +1,2 @@
+# PR03 persistent handover
+Start: merged PR02 a96b38e779a01e2da41ea930d368883e608d5e64; final checkpoint 7507549087. Read PR03.md, MATHEMATICAL-SPEC.md and AGENTS.md. Exact mathematical engine under math/, versioned profiles, deterministic corpus generator and independent Python oracle. Acceptance pending final exact-head CI and independent workflow; consult draft PR conversation for authoritative result and evidence IDs. All visual surfaces remain untouched. PR04 not authorized by this stage.

@@ -4,8 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/foundation.test.mjs tests/pr01.test.mjs tests/pr02.test.mjs",
-    "test:browser": "playwright test"
+    "test": "node --test tests/foundation.test.mjs tests/pr01.test.mjs tests/pr02.test.mjs tests/pr03.test.mjs",
+    "test:browser": "playwright test",
+    "test:math": "node scripts/generate-math-corpus.mjs && python3 scripts/verify-math-corpus.py"
   },
   "devDependencies": {
     "@playwright/test": "1.51.1"
