@@ -153,10 +153,11 @@
       "width": 124,
       "height": 60,
       "sha256": "1ab1eec259ed2f92db4ac5e1a309f3b4866cac7ec2c364c54b88b82af623e5c5",
-      "runtimeSha256": "1ab1eec259ed2f92db4ac5e1a309f3b4866cac7ec2c364c54b88b82af623e5c5",
+      "runtimeSha256": "a1df202b80bdc9cab788e22b2d20c4f5ec1d9c9c4f20555f9cbee9152e7e1085",
       "source": "Original hand-authored SVG, PR01 2026-12-08",
       "licence": "Project original; owner licensing decision pending",
-      "registration": "independent surface"
+      "registration": "independent surface",
+      "derivation": "Added preserveAspectRatio=none to allow responsive surface fitting; master unmodified"
     },
     {
       "id": "lever",
@@ -165,10 +166,11 @@
       "width": 160,
       "height": 60,
       "sha256": "7cd23dcc03c893e68e29aade74ece3a1c6ebb0c26baa252a73f9c9632322f1e8",
-      "runtimeSha256": "7cd23dcc03c893e68e29aade74ece3a1c6ebb0c26baa252a73f9c9632322f1e8",
+      "runtimeSha256": "9c2f7e6fb43fef3176eb732897adf107d1c0b8e212fc4b3b96a150c202a37837",
       "source": "Original hand-authored SVG, PR01 2026-12-08",
       "licence": "Project original; owner licensing decision pending",
-      "registration": "independent surface"
+      "registration": "independent surface",
+      "derivation": "Added preserveAspectRatio=none to allow responsive surface fitting; master unmodified"
     },
     {
       "id": "lab",
@@ -189,10 +191,11 @@
       "width": 420,
       "height": 580,
       "sha256": "94a371f4bd51ff050975a232372a4538e1087ddbbb0f11ba0e03bc3a5f74e6bc",
-      "runtimeSha256": "94a371f4bd51ff050975a232372a4538e1087ddbbb0f11ba0e03bc3a5f74e6bc",
+      "runtimeSha256": "869966b02969e619799e1d92565ddceaec966912fce9350577ddb17cfa9d349b",
       "source": "Original hand-authored SVG, PR01 2026-12-08",
       "licence": "Project original; owner licensing decision pending",
-      "registration": "independent surface"
+      "registration": "independent surface",
+      "derivation": "Added preserveAspectRatio=none to allow responsive surface fitting; master unmodified"
     },
     {
       "id": "RM-01-concept",

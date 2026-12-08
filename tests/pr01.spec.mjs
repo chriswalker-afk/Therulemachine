@@ -6,7 +6,7 @@ const atlas=pathToFileURL(resolve('review/atlas.html')).href;
 test('PR01 five animation states, review controls and original screenshots',async({page},info)=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const out='evidence/pr01/'+info.project.name+'-';
- const shot=async name=>{await expect(page.locator('h1')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:out+name+'.png'});};
+ const shot=async name=>{await expect(page.locator('h1')).toBeVisible();await page.evaluate(()=>scrollTo(0,0));expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:out+name+'.png'});};
  await page.goto(url);await page.locator('.machine-art img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
  await expect(page.locator('#machine')).toHaveAttribute('data-state','idle');await shot('01-idle');
  const controls=page.locator('#sample,#run,#reset,#power,.switch');for(const c of await controls.all()){const b=await c.boundingBox();expect(b.height).toBeGreaterThanOrEqual(44);expect(b.width).toBeGreaterThanOrEqual(44)}
