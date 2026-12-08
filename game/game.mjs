@@ -10,7 +10,7 @@ $('family-list').textContent=PUBLIC_FAMILY.join(' · ');
 const messages={
  ready:['SYSTEM READY','Research order loaded. No new evidence.','“Choose a number that separates several possible rules.”'],
  boot:['POWER ON / CALIBRATING','Self-check in progress.','“The instrument is warming up.”'],
- off:['POWER DISCONNECTED','Completed evidence is retained.','“The unfinished test was cancelled. Power on to continue.”'],
+ off:['POWER DISCONNECTED','Completed evidence is retained.','“Any unfinished test is cancelled. Power on to continue.”'],
  input:['REGISTER LOADED','Press RUN TEST to observe channel A.','“Think about what the next test could rule out.”'],
  processing:['CONTACTS ENGAGED','Sampling channel A. No result filed yet.','“Observe the analyser as the relays engage.”'],
  record:['TAPE RECORD COMPLETE','Response filed in the research log.','“Compare this response with the possible operating rules.”'],

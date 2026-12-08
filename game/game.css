@@ -28,3 +28,5 @@
 .machine[data-certified=true] .phase{color:#c8efb0}
 @media(max-width:740px){.allowance{padding:5px 3px 2px;font-size:9px;gap:5px}.allowance strong{font-size:10px}.budget-cell{width:18px;height:12px}.family-sheet summary{min-height:44px}}
 @media(max-height:480px) and (min-width:741px){.allowance{padding:4px 3px 1px;margin-top:3px;font-size:9px}.allowance strong{font-size:10px}.budget-cell{width:16px;height:11px}.family-sheet{padding:3px 6px}.certification-card{padding:6px}.family-sheet p,#evidence-note{font-size:11px}}
+
+.stamp{min-width:76px;overflow-wrap:anywhere}.stamp[data-stranded=true]{font-size:9px;letter-spacing:-.2px}
