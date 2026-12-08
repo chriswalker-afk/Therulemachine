@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import '../review/demo-core.js';
+const {initial,transition,samples}=globalThis.RMPreview;
+const manifest=JSON.parse(readFileSync('art/manifest.json','utf8'));
+const digest=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+test('all 17 original vector masters and runtime derivatives match recorded SHA-256 and viewBox',()=>{assert.equal(manifest.assets.length,17);for(const a of manifest.assets){assert.equal(digest(a.master),a.sha256,a.id+' master');assert.equal(digest(a.runtime),a.runtimeSha256,a.id+' runtime');const original=readFileSync(a.master,'utf8'),runtime=readFileSync(a.runtime,'utf8');if(a.derivation){assert.ok(['notebook','keypad','lever'].includes(a.id));assert.equal(runtime,original.replace('<svg ','<svg preserveAspectRatio="none" '));}else assert.equal(runtime,original);assert.match(readFileSync(a.master,'utf8'),new RegExp('viewBox="0 0 '+a.width+' '+a.height+'"'));}});
+test('script samples are fixed, not a puzzle engine',()=>assert.deepEqual(samples,{4:[true,false,true],6:[true,true,false],9:[false,true,true],12:[true,true,false]}));
+test('one completion produces one record; repeat is not a new experiment',()=>{let s=transition(initial(),{type:'run'});assert.equal(s.phase,'processing');assert.equal(transition(s,{type:'run'}),s);s=transition(s,{type:'complete',token:s.token});assert.equal(s.records.length,1);assert.equal(transition(s,{type:'complete',token:s.token}),s);s=transition(s,{type:'run'});assert.equal(s.notice,'repeat');assert.equal(s.records.length,1);});
+test('reset and power cycle invalidate outstanding transactions',()=>{const running=transition(initial(),{type:'run'});const reset=transition(running,{type:'reset'});assert.equal(transition(reset,{type:'complete',token:running.token}),reset);const boot=transition(running,{type:'power'});assert.equal(transition(boot,{type:'complete',token:running.token}),boot);assert.equal(transition(boot,{type:'booted',token:boot.token}).phase,'idle');});
+test('unsupported samples and in-flight selection are rejected',()=>{const s=initial();assert.equal(transition(s,{type:'select',sample:5}),s);const t=transition(s,{type:'run'});assert.equal(transition(t,{type:'select',sample:9}),t);});

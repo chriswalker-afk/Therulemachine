@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/foundation.test.mjs",
+    "test": "node --test tests/foundation.test.mjs tests/pr01.test.mjs",
     "test:browser": "playwright test"
   },
   "devDependencies": {

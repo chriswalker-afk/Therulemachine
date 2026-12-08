@@ -29,3 +29,11 @@ jobs:
             playwright-report/
             test-results/
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PR01-review-source
+          path: |
+            review/
+            art/
+            docs/PR01-IMPLEMENTATION.md
+          if-no-files-found: error

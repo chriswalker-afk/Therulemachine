@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><defs>
+<linearGradient id="enamel" x1="0" x2=".22" y1="0" y2="1"><stop stop-color="#d1d7c0"/><stop offset=".25" stop-color="#a7b69d"/><stop offset=".7" stop-color="#788b74"/><stop offset="1" stop-color="#536b5d"/></linearGradient>
+<linearGradient id="edge" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f0e9cb"/><stop offset=".2" stop-color="#8d9d85"/><stop offset=".77" stop-color="#485c51"/><stop offset="1" stop-color="#263830"/></linearGradient>
+<linearGradient id="bakelite" x1="0" x2=".2" y1="0" y2="1"><stop stop-color="#40514f"/><stop offset=".18" stop-color="#2c3736"/><stop offset=".85" stop-color="#121d1e"/><stop offset="1" stop-color="#0a1215"/></linearGradient>
+<linearGradient id="brass" x1="0" x2=".2" y1="0" y2="1"><stop stop-color="#f1d89b"/><stop offset=".22" stop-color="#b99a60"/><stop offset=".55" stop-color="#796037"/><stop offset=".82" stop-color="#d1b576"/><stop offset="1" stop-color="#8a6c3d"/></linearGradient>
+<linearGradient id="steel" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c0c9bc"/><stop offset=".17" stop-color="#747d76"/><stop offset=".52" stop-color="#c4c9b9"/><stop offset=".82" stop-color="#5d6962"/><stop offset="1" stop-color="#c3cbbd"/></linearGradient>
+<linearGradient id="glass" x1="0" x2=".32" y1="0" y2="1"><stop stop-color="#36554d"/><stop offset=".36" stop-color="#142e2b"/><stop offset="1" stop-color="#071a1d"/></linearGradient>
+<radialGradient id="darklamp"><stop stop-color="#5e6548"/><stop offset=".6" stop-color="#27392e"/><stop offset="1" stop-color="#111c19"/></radialGradient>
+<radialGradient id="greenlamp" cx=".37" cy=".3"><stop stop-color="#f1ffca"/><stop offset=".35" stop-color="#b9ef9c"/><stop offset=".8" stop-color="#54ab67"/><stop offset="1" stop-color="#226b44"/></radialGradient>
+<linearGradient id="paper" x1="0" x2=".22" y1="0" y2="1"><stop stop-color="#fff2d2"/><stop offset="1" stop-color="#cbb68b"/></linearGradient>
+<pattern id="grille" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0H9V3H0Z" fill="#101c1b"/><path d="M0 4H9" stroke="#a1ad8f" stroke-opacity=".4"/></pattern>
+<pattern id="grid" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M16 0H0V12" fill="none" stroke="#689b72" stroke-opacity=".3" stroke-width=".7"/></pattern>
+<pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1H4" stroke="#eef0d5" stroke-opacity=".09"/></pattern>
+<filter id="cast" x="-20%" y="-25%" width="145%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#020a0b" flood-opacity=".65"/></filter>
+</defs><circle cx="32" cy="32" r="26" fill="#8be9a1" opacity=".22"/><circle cx="32" cy="32" r="19" fill="url(#greenlamp)" stroke="#579d5c" stroke-width="1.5"/><ellipse cx="26" cy="24" rx="7" ry="4" fill="#fffde0" opacity=".55"/></svg>

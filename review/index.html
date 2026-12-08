@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Rule Machine — Instrument workshop</title><link rel="stylesheet" href="style.css"><script defer src="demo-core.js"></script><script defer src="demo.js"></script></head>
+<body><header class="masthead"><a class="mark" href="index.html"><span class="monogram" aria-hidden="true">IM<span>M</span></span><span>INSTITUTE OF<br>MATHEMATICAL MACHINERY</span></a><div class="file-tabs"><a href="atlas.html">Parts catalogue <span aria-hidden="true">↗</span></a><span class="review-tag">PR01 · REVIEW ONLY</span></div></header>
+<main class="workshop"><div class="intro"><div><p class="eyebrow">INDUCTION BAY / INSTRUMENT WORKSHOP 01</p><h1>The Rule Machine<span class="period">.</span></h1><p class="lead">Observe. Experiment. Deduce.</p></div><div class="spec-tag"><span>MODEL RM-01</span><strong>Bench demonstration</strong><span>Scripted samples · no hidden rule</span></div></div>
+<div class="bench">
+<section class="apparatus" aria-labelledby="instrument-title"><div class="bench-label"><h2 id="instrument-title">01 / ANALOGUE ANALYSER</h2><span>Serial 001 · Mk I</span></div>
+<div id="machine" class="machine" data-state="idle"><div class="machine-art" aria-label="Sage enamel analogue analyser with input register, signal monitor, load meter, three response lamps, relay bank and tape recorder" role="img">
+<img class="layer layer-chassis" src="assets/chassis.svg" alt="" draggable="false">
+<img class="layer layer-display" src="assets/display.svg" alt="" draggable="false">
+<img class="layer layer-scope" src="assets/scope.svg" alt="" draggable="false">
+<img class="layer layer-trace" src="assets/trace.svg" alt="" draggable="false">
+<img class="layer layer-meter" src="assets/meter.svg" alt="" draggable="false">
+<img class="layer layer-needle" src="assets/needle.svg" alt="" draggable="false">
+<img class="layer layer-lamps" src="assets/lamps.svg" alt="" draggable="false">
+<img class="layer layer-relay" src="assets/relay.svg" alt="" draggable="false">
+<img class="layer layer-contacts" src="assets/contacts.svg" alt="" draggable="false">
+<img class="layer layer-printer" src="assets/printer.svg" alt="" draggable="false">
+<img class="layer layer-tape" src="assets/tape.svg" alt="" draggable="false">
+<div class="register" aria-hidden="true" id="register">004</div>
+<img class="lamp lamp-A" data-lamp="0" src="assets/lamp.svg" alt="" draggable="false"><img class="lamp lamp-B" data-lamp="1" src="assets/lamp.svg" alt="" draggable="false"><img class="lamp lamp-C" data-lamp="2" src="assets/lamp.svg" alt="" draggable="false">
+</div>
+<div class="control-deck"><div class="deck-top"><div class="sample-control"><label for="sample">SAMPLE CARTRIDGE</label><select id="sample" aria-label="Sample cartridge"><option value="4">004</option><option value="6">006</option><option value="9">009</option><option value="12">012</option></select></div><button id="run" class="run-button" type="button"><span class="button-dot" aria-hidden="true"></span>RUN TEST</button><button id="reset" class="reset-button" type="button">Reset bench</button></div>
+<div class="readout"><span class="readout-title">RESPONSE REGISTER</span><span id="channels" class="channels" aria-live="polite"><span>A <b>—</b></span><span>B <b>—</b></span><span>C <b>—</b></span></span><span id="phase" class="phase" aria-live="polite">READY</span></div></div></div>
+<div class="bench-settings"><button id="power" type="button" class="text-switch"><span aria-hidden="true">⏻</span> Power cycle</button><label class="switch"><input id="sound" type="checkbox"> Relay sound</label><label class="switch"><input id="motion" type="checkbox"> Motion dampener</label></div>
+</section>
+<aside class="desk" aria-labelledby="notebook-title"><div class="bench-label"><h2>02 / RESEARCH STATION</h2><span>Logbook 001</span></div><div class="notebook" id="notebook"><div class="notebook-top"><div><p class="eyebrow">INSTITUTE · FIELD RECORD</p><h2 id="notebook-title">Research log</h2></div><span class="stamp">BENCH<br>TRIAL</span></div><div class="assignment"><span>ASSIGNMENT 001 / CALIBRATION</span><p>Load a sample cartridge, run the test and observe the three response channels.</p></div><table aria-label="Recorded demo experiments"><thead><tr><th scope="col">Input</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody id="records"><tr class="empty"><td colspan="4">Awaiting first tape record.</td></tr></tbody></table><div class="record-foot"><span id="record-count">0 recorded</span><span>BENCH ONLY / NO CERTIFICATION</span></div><div class="engineer"><span class="engineer-label">DESK INTERCOM / ENGINEER'S NOTE</span><p id="engineer-note">“The instrument is ready. Select a cartridge, then press RUN TEST.”</p></div></div>
+<div class="printer-station"><div class="printer-head"><span class="printer-grooves" aria-hidden="true"></span><span>DIAGNOSTIC TELEPRINTER</span><span class="status-jewel" aria-hidden="true"></span></div><div class="printer-slot" aria-hidden="true"></div><div id="slip" class="slip" role="status"><span class="tape-id">RM-01 · SERVICE TAPE</span><strong id="diagnostic">SYSTEM READY</strong><span id="diagnostic-detail">No experiment recorded.</span></div></div></aside></div>
+<footer class="bench-footer"><span>WORKSHOP PROOF / ART AND MOTION STUDY</span><span>Sample outputs are scripted; no puzzle engine or certification is active.</span></footer></main></body></html>
