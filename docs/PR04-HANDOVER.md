@@ -1,0 +1,2 @@
+# PR04 checkpoint
+Start from merged PR03 52b64d48f9ce206cd73c23b8efa91bf48544ff1d, checkpoint 7507786501. First playable integration under game/, local server scripts/serve-game.mjs. See PR04.md for precise scope, evidence/certification policy and review. PR01/02 interfaces frozen, mathematical engine and independent verifier unchanged. Await exact-head acceptance and original-resolution evidence; authoritative final checkpoint in draft PR conversation. No PR05 or deployment.
